@@ -1,0 +1,65 @@
+# Build and test on every push and pull request (Windows: the app is Windows-first).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          # sherpa-onnx-sys downloads its native libs into target/sherpa-onnx-prebuilt.
+          # The cached build script output points there, so that folder must be
+          # cached too, or every later run fails to link sherpa-onnx-c-api.
+          # (v2: drops the old caches that lack it.)
+          prefix-key: v2-sherpa
+          cache-directories: src-tauri/target/sherpa-onnx-prebuilt
+
+      - name: Install npm packages
+        run: npm ci
+
+      - name: Type-check UI
+        run: npx tsc --noEmit
+
+      - name: UI tests (Vitest)
+        run: npm test
+
+      - name: Build UI
+        run: npx vite build
+
+      # A partly matching cache (after Cargo.lock changes) can bring back the
+      # build script's output without the native lib it points to: then make
+      # sherpa-onnx-sys run its build script again, which downloads it.
+      - name: Make sure sherpa-onnx's native lib is there
+        working-directory: src-tauri
+        shell: pwsh
+        run: |
+          $lib = Get-ChildItem target/sherpa-onnx-prebuilt -Recurse -Filter sherpa-onnx-c-api.lib -ErrorAction SilentlyContinue
+          if (-not $lib) {
+            # The build script skips the download when the lib folder exists, even empty.
+            Write-Host "sherpa-onnx-c-api.lib missing from the cache: downloading it again"
+            Remove-Item target/sherpa-onnx-prebuilt -Recurse -Force -ErrorAction SilentlyContinue
+            cargo clean -p sherpa-onnx-sys
+          }
+
+      - name: Rust tests
+        working-directory: src-tauri
+        run: cargo test --lib --locked

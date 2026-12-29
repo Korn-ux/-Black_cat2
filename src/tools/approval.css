@@ -1,0 +1,195 @@
+/* Allow / Deny card. With the chat closed it floats at the top of her window;
+   with the chat open it docks on her right. */
+.approval {
+  --c-bg: #0e0e0d;
+  --c-surface: #171716;
+  --c-raise: #232321;
+  --c-line: #2e2d2a;
+  --c-line-strong: #4d4b46;
+  --c-text: #f2efe6;
+  --c-silver: #b3b1aa;
+  --c-graphite: #8c8a84;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  box-sizing: border-box;
+  width: 276px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.5);
+  font-family: "Noto Sans Lao", "Leelawadee UI", "Phetsarath OT", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  animation: approval-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.approval.docked {
+  position: static;
+  transform: none;
+  width: 100%;
+  max-width: 250px;
+}
+.approval.danger {
+  border-color: var(--c-silver);
+}
+.approval p {
+  margin: 0;
+}
+
+.approval-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.approval-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--c-raise);
+  color: var(--c-text);
+}
+.approval-title {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.approval-tool {
+  margin-left: auto;
+  min-width: 0;
+  padding: 1px 8px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--c-silver);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.approval-what {
+  max-height: 120px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--c-surface);
+  word-break: break-word;
+  -webkit-user-select: text;
+  user-select: text;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line-strong) transparent;
+}
+
+.approval-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 150px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line-strong) transparent;
+}
+.approval-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--c-silver);
+}
+.approval-num {
+  flex: none;
+  min-width: 18px;
+  font: 600 11px/1.5 ui-monospace, monospace;
+  color: var(--c-graphite);
+  text-align: right;
+}
+
+.approval-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--c-text);
+}
+.approval-warn svg {
+  flex: none;
+  margin-top: 3px;
+}
+.approval-note {
+  font-size: 11px;
+  color: var(--c-graphite);
+}
+
+.approval-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.approval-actions button {
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.approval .deny {
+  border: 1px solid var(--c-line-strong);
+  background: transparent;
+  color: var(--c-text);
+}
+.approval .deny:hover {
+  background: var(--c-raise);
+}
+.approval .allow {
+  border: 1px solid var(--c-text);
+  background: var(--c-text);
+  color: var(--c-bg);
+}
+.approval .allow:hover {
+  background: #fff;
+}
+.approval-session {
+  align-self: center;
+  padding: 2px 4px;
+  border: none;
+  background: none;
+  color: var(--c-silver);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-color: var(--c-line-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.approval-session:hover {
+  color: var(--c-text);
+}
+.approval button:focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: 2px;
+}
+
+@keyframes approval-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .approval {
+    animation: none;
+  }
+}

@@ -1,0 +1,487 @@
+/* Beside the chat: saved chats on the left (ChatList), the messages sent
+   in this chat on the right (SentList); above the input box, her answer to
+   the picked message (ReplyBubble). The menus share the bubble's surface. */
+
+.chat-list {
+  min-height: 0;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--c-bg);
+  color: var(--c-text);
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgb(20 20 19 / 0.12), 0 2px 6px rgb(20 20 19 / 0.06);
+  font-size: 13px;
+  line-height: 1.55;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line-strong) transparent;
+}
+
+/* ---------- Her answer to the picked message (the bubble) ---------- */
+.bubble.reply.failed {
+  color: var(--c-silver);
+}
+/* Which message this answers: one quiet line on top. */
+.reply-q {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -2px 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--c-line);
+  font-size: 11px;
+  color: var(--c-graphite);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.reply-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.reply-text.thinking {
+  color: var(--c-graphite);
+}
+
+/* Her steps: one line (mark, what she is doing, step count and seconds),
+   opening into the full list. Quiet so her words stay the main thing. */
+.reply-steps {
+  margin: 0 -4px 6px;
+  border-radius: 8px;
+  background: var(--c-surface);
+  white-space: normal;
+}
+.reply-steps-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--c-silver);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.reply-steps-head:hover {
+  color: var(--c-text);
+}
+.reply-steps.bad .reply-steps-head {
+  color: var(--c-graphite);
+}
+.reply-steps-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.reply-steps-meta {
+  flex: none;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-graphite);
+}
+.reply-steps-caret {
+  flex: none;
+  display: grid;
+  color: var(--c-graphite);
+  transition: transform 160ms ease;
+}
+.reply-steps-caret.open {
+  transform: rotate(180deg);
+}
+.reply-steps-list {
+  margin: 0;
+  padding: 0 8px 6px;
+  list-style: none;
+  font-size: 12px;
+}
+.reply-steps-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  color: var(--c-silver);
+}
+.reply-steps-list li span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.reply-steps-list li.running,
+.reply-steps-list li.asking {
+  color: var(--c-text);
+}
+.reply-steps-list li.error,
+.reply-steps-list li.denied {
+  color: var(--c-graphite);
+  text-decoration: line-through;
+}
+
+/* Files she made: small chips under her words; a click opens one. */
+.reply-works {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  white-space: normal;
+}
+.reply-works button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 10px 0 4px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 8px;
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.reply-works button:hover {
+  background: var(--c-raise);
+}
+.reply-works li {
+  min-width: 0;
+  max-width: 100%;
+}
+.work-badge {
+  flex: none;
+  min-width: 30px;
+  padding: 1px 4px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 4px;
+  font: 600 9px/1.4 ui-monospace, monospace;
+  color: var(--c-silver);
+  text-align: center;
+}
+.work-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.reply-steps-head:focus-visible,
+.reply-works button:focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reply-steps-caret {
+    transition: none;
+  }
+}
+
+/* ---------- Sent messages: a side menu right of the chat ---------- */
+.sent-list {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line-strong) transparent;
+}
+.sent {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  border-radius: 8px;
+}
+.sent.current {
+  background: var(--c-raise);
+}
+.sent-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--c-silver);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+.sent.current .sent-open {
+  color: var(--c-text);
+}
+.sent:not(.current) .sent-open:hover:not(:disabled) {
+  background: var(--c-surface);
+  color: var(--c-text);
+}
+.sent.queued .sent-open {
+  cursor: default;
+  color: var(--c-graphite);
+}
+.sent-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.sent-tags {
+  display: flex;
+  gap: 8px;
+}
+.turn-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--c-graphite);
+}
+.turn-x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 3px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--c-graphite);
+  cursor: pointer;
+}
+.turn-x:hover {
+  background: var(--c-raise);
+  color: var(--c-text);
+}
+
+/* A notice (errors, voice) under the list. */
+.bubble.note {
+  flex: none;
+  max-height: 96px;
+}
+
+.chat-waiting {
+  font-size: 11px;
+  color: var(--c-graphite);
+  padding-left: 4px;
+}
+
+/* ---------- Side menus ---------- */
+/* Each sits in the free space beside the chat column (the window is wider
+   than the chat for the side panes), bottom-aligned with the input box and
+   at least 300px tall. On a narrow window it covers the chat instead. */
+.chat {
+  position: relative;
+}
+.chat-side {
+  position: absolute;
+  right: calc(100% + 10px);
+  bottom: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  width: min(220px, calc((100vw - 360px) / 2 - 18px));
+  height: max(100%, 300px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: side-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes side-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+/* The sent-messages menu, on the right. */
+.chat-side.right {
+  right: auto;
+  left: calc(100% + 10px);
+  animation-name: side-in-right;
+}
+@keyframes side-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+@media (max-width: 560px) {
+  .chat-side,
+  .chat-side.right {
+    right: 0;
+    left: 0;
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-side {
+    animation: none;
+  }
+}
+.chat-list header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 0 0 4px;
+}
+.chat-list h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-silver);
+}
+.chat-side-x {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--c-graphite);
+  cursor: pointer;
+}
+.chat-side-x:hover {
+  background: var(--c-raise);
+  color: var(--c-text);
+}
+.chat-new {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 8px;
+  background: none;
+  color: var(--c-text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.chat-new:hover:not(:disabled) {
+  background: var(--c-raise);
+}
+.chat-new:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.chat-list ul {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line-strong) transparent;
+}
+.chat-list-empty {
+  margin: 4px;
+  font-size: 12px;
+  color: var(--c-graphite);
+}
+
+.sent-open:focus-visible,
+.turn-x:focus-visible,
+.chat-new:focus-visible,
+.chat-side-x:focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: 1px;
+}
+
+/* Inline generated images inside the reply bubble. */
+.reply-images {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.reply-img-card {
+  border: 1px solid var(--c-line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--c-surface);
+}
+.reply-img-preview {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.reply-img-preview img {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  background: var(--c-surface);
+}
+.reply-img-placeholder {
+  padding: 20px 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--c-graphite);
+}
+.reply-img-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  border-top: 1px solid var(--c-line);
+  font-size: 11px;
+}
+.reply-img-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--c-silver);
+}
+.reply-img-actions {
+  flex: none;
+  display: inline-flex;
+  gap: 4px;
+}
+.reply-img-actions button {
+  padding: 2px 7px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 5px;
+  background: none;
+  color: var(--c-text);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.reply-img-actions button:hover {
+  background: var(--c-raise);
+}

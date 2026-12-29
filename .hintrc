@@ -1,0 +1,20 @@
+{
+  "connector": {
+    "name": "local"
+  },
+  "browserslist": [
+    "edge >= 123"
+  ],
+  "hints": {
+    "compat-api/css": [
+      "warning",
+      {
+        "ignore": [
+          "scrollbar-width",
+          "scrollbar-color",
+          "field-sizing"
+        ]
+      }
+    ]
+  }
+}

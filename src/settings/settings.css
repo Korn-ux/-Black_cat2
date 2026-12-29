@@ -1,0 +1,772 @@
+/* ==========================================================================
+   Settings window: modern, crisp light mode for Black Cat.
+   Clean alabaster canvas, elevated white cards, deep charcoal ink.
+   Scoped to html.settings-window so the character window keeps its look.
+   ========================================================================== */
+
+html.settings-window {
+  --n-ground: #f6f6f3;
+  --n-side: #efefea;
+  --n-surface: #ffffff;
+  --n-raise: #e8e7e1;
+  --n-line: #e2e1da;
+  --n-line-strong: #c8c6bc;
+  --n-print: #141413;
+  --n-silver: #4f4e49;
+  --n-graphite: #727069;
+  --n-radius: 10px;
+  --n-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+  font-family: "Noto Sans Lao", "Leelawadee UI", "Phetsarath OT", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+html.settings-window,
+html.settings-window body,
+html.settings-window #root {
+  background: var(--n-ground);
+  color: var(--n-print);
+  overflow: hidden;
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
+html.settings-window ::selection {
+  background: var(--n-print);
+  color: var(--n-ground);
+}
+html.settings-window * {
+  caret-color: var(--n-print);
+  scrollbar-width: thin;
+  scrollbar-color: var(--n-line-strong) transparent;
+}
+html.settings-window :focus-visible {
+  outline: 2px solid var(--n-print);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout ---------- */
+.settings-page {
+  display: flex;
+  height: 100%;
+}
+
+/* ---------- Side navigation ---------- */
+.side {
+  flex: none;
+  width: 156px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--n-side);
+  border-right: 1px solid var(--n-line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.brand img {
+  width: 22px;
+}
+.nav {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: var(--n-radius);
+  background: none;
+  color: var(--n-silver);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms var(--n-ease), color 150ms var(--n-ease);
+}
+.nav-item:hover {
+  background: var(--n-surface);
+  color: var(--n-print);
+}
+.nav-item.active {
+  background: var(--n-print);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgb(20 20 19 / 0.14);
+}
+
+/* ---------- Content ---------- */
+.settings-page .content {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px 0;
+}
+
+/* Panels written for the small in-character popover, laid out as a page. */
+.settings-window .settings {
+  position: static;
+  transform: none;
+  width: 100%;
+  max-width: 480px;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--n-print);
+  gap: 12px;
+  font-size: 13px;
+}
+.settings-window .settings-head {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--n-line);
+}
+.settings-window .settings-head strong {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.settings-window .settings label {
+  gap: 4px;
+  color: var(--n-silver);
+  font-size: 12px;
+  font-weight: 600;
+}
+.settings-window .muted {
+  opacity: 1;
+  color: var(--n-graphite);
+  font-weight: 400;
+  font-size: 12px;
+}
+.settings-window b,
+.settings-window strong {
+  color: var(--n-print);
+}
+
+/* Save row: pinned to the bottom of the page so it's always reachable. */
+.settings-window .settings > .row:last-child {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  margin: 4px -22px 0;
+  padding: 10px 22px 12px;
+  justify-content: space-between;
+  background: var(--n-ground);
+  border-top: 1px solid var(--n-line);
+}
+
+/* Inputs and selects */
+.settings-window .settings input:not([type="checkbox"]):not([type="range"]),
+.settings-window .settings select,
+.settings-window .onboarding form.row input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--n-line);
+  border-radius: var(--n-radius);
+  background: var(--n-surface);
+  color: var(--n-print);
+  font: inherit;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 150ms var(--n-ease);
+}
+.settings-window .settings input::placeholder,
+.settings-window .onboarding input::placeholder {
+  color: var(--n-graphite);
+}
+.settings-window .settings input:not([type="checkbox"]):hover,
+.settings-window .settings select:hover {
+  border-color: var(--n-line-strong);
+}
+.settings-window .settings input:not([type="checkbox"]):not([type="range"]):focus,
+.settings-window .settings select:focus,
+.settings-window .onboarding form.row input:focus {
+  border-color: var(--n-print);
+}
+.settings-window .settings select {
+  appearance: none;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234f4e49' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  cursor: pointer;
+}
+.settings-window .settings select option {
+  background: var(--n-surface);
+  color: var(--n-print);
+}
+.settings-window .settings .row {
+  gap: 8px;
+}
+
+/* Buttons */
+.settings-window .primary,
+.settings-window .secondary,
+.settings-window .icon-btn {
+  min-height: 32px;
+  border-radius: var(--n-radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--n-ease),
+    border-color 150ms var(--n-ease),
+    transform 100ms var(--n-ease);
+}
+.settings-window .primary {
+  padding: 6px 18px;
+  border: 1px solid var(--n-print);
+  background: var(--n-print);
+  color: #ffffff;
+}
+.settings-window .primary:hover:not(:disabled) {
+  background: #2b2a28;
+}
+.settings-window .secondary,
+.settings-window .icon-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--n-line-strong);
+  background: transparent;
+  color: var(--n-print);
+}
+.settings-window .icon-btn {
+  width: 32px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+.settings-window .secondary:hover:not(:disabled),
+.settings-window .icon-btn:hover:not(:disabled) {
+  background: var(--n-raise);
+  border-color: var(--n-silver);
+}
+.settings-window .primary:active:not(:disabled),
+.settings-window .secondary:active:not(:disabled),
+.settings-window .icon-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.settings-window .primary:disabled,
+.settings-window .secondary:disabled,
+.settings-window .icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.settings-window .text-btn {
+  padding: 4px 2px;
+  border: none;
+  background: none;
+  color: var(--n-silver);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--n-line-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.settings-window .text-btn:hover {
+  color: var(--n-print);
+  text-decoration-color: var(--n-print);
+}
+
+/* Switches */
+.settings-window .settings input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--n-line-strong);
+  border-radius: 999px;
+  background: var(--n-surface);
+  cursor: pointer;
+  transition: background-color 180ms var(--n-ease), border-color 180ms var(--n-ease);
+}
+.settings-window .settings input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--n-silver);
+  transition: transform 200ms var(--n-ease), background-color 180ms var(--n-ease);
+}
+.settings-window .settings input[type="checkbox"]:checked {
+  background: var(--n-print);
+  border-color: var(--n-print);
+}
+.settings-window .settings input[type="checkbox"]:checked::after {
+  transform: translateX(14px);
+  background: #ffffff;
+}
+.settings-window .settings .check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  color: var(--n-print);
+  font-weight: 400;
+  font-size: 13px;
+  cursor: pointer;
+}
+.switch,
+.settings-window .settings .switch {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--n-print);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Range */
+.settings-window input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+.settings-window input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--n-line-strong);
+}
+.settings-window input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--n-print);
+}
+
+/* Status line */
+.settings-window .status {
+  padding: 8px 10px;
+  border: 1px solid var(--n-line);
+  border-radius: var(--n-radius);
+  background: var(--n-surface);
+  color: var(--n-print);
+  font-weight: 400;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Segmented tabs (Permissions: rights / log) */
+.settings-window .tabs {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--n-line);
+  border-radius: var(--n-radius);
+  background: var(--n-side);
+  align-self: flex-start;
+}
+.settings-window .tabs button {
+  flex: none;
+  min-width: 80px;
+  padding: 4px 14px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--n-graphite);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.settings-window .tabs button:hover {
+  color: var(--n-print);
+}
+.settings-window .tabs button[aria-selected="true"] {
+  background: var(--n-print);
+  color: #ffffff;
+}
+
+/* Permission groups */
+.settings-window .tool-group {
+  margin: 0;
+  padding: 6px 12px 8px;
+  border: 1px solid var(--n-line);
+  border-radius: var(--n-radius);
+  background: var(--n-surface);
+  gap: 0;
+}
+.settings-window .tool-group legend {
+  padding: 0 6px;
+  font-weight: 700;
+  color: var(--n-print);
+}
+.settings-window .tool-group.danger {
+  border-style: dashed;
+  border-color: var(--n-graphite);
+}
+.settings-window .settings .tool-row {
+  min-height: 36px;
+  border-bottom: 1px solid var(--n-line);
+  color: var(--n-print);
+  font-weight: 400;
+  font-size: 13px;
+}
+.settings-window .settings .tool-row:last-of-type {
+  border-bottom: none;
+}
+.settings-window .settings .tool-row select {
+  width: 120px;
+  min-height: 28px;
+  padding: 3px 28px 3px 9px;
+}
+.settings-window .tool-log {
+  max-height: 300px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.settings-window .tool-log li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--n-line);
+  color: var(--n-print);
+}
+.settings-window .tool-log li.bad {
+  text-decoration: line-through;
+  text-decoration-color: var(--n-graphite);
+}
+.settings-window .tool-log .when {
+  font-variant-numeric: tabular-nums;
+  color: var(--n-graphite);
+  opacity: 1;
+}
+
+/* Download progress + mic meter */
+.settings-window .progress {
+  height: 22px;
+  border: 1px solid var(--n-line-strong);
+  border-radius: var(--n-radius);
+  background: var(--n-surface);
+}
+.settings-window .progress > div {
+  background: var(--n-print);
+}
+.settings-window .progress > span {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--n-print);
+  mix-blend-mode: difference;
+}
+.meter {
+  height: 4px;
+  margin-bottom: 6px;
+  border-radius: 2px;
+  background: var(--n-line);
+  overflow: hidden;
+}
+.meter > div {
+  height: 100%;
+  background: var(--n-print);
+}
+
+/* Chips (apps she won't sit on) */
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 10px;
+  border: 1px solid var(--n-line-strong);
+  border-radius: 999px;
+  color: var(--n-print);
+  font-weight: 400;
+}
+.chips button {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--n-silver);
+  font: inherit;
+  cursor: pointer;
+}
+.chips button:hover {
+  background: var(--n-raise);
+  color: var(--n-print);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 62px;
+  z-index: 5;
+  padding: 8px 14px;
+  border-radius: var(--n-radius);
+  background: var(--n-print);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgb(20 20 19 / 0.18);
+  animation: toast-in 280ms var(--n-ease) both;
+}
+@keyframes toast-in {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+}
+
+/* ---------- First run ---------- */
+.onboarding-page {
+  justify-content: center;
+  overflow-y: auto;
+}
+.onboarding {
+  width: 100%;
+  max-width: 480px;
+  padding: 22px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.onboarding h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.onboarding p {
+  margin: 0 0 12px;
+}
+.onboarding p.muted,
+.onboarding .muted {
+  color: var(--n-silver);
+  opacity: 1;
+}
+.stepper {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 6px;
+}
+.stepper li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--n-line);
+  border-radius: var(--n-radius);
+  color: var(--n-graphite);
+  font-weight: 600;
+  font-size: 12px;
+}
+.stepper .num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--n-line-strong);
+  font-size: 11px;
+}
+.stepper li.done {
+  color: var(--n-silver);
+}
+.stepper li.current {
+  color: var(--n-print);
+  border-color: var(--n-line-strong);
+  background: var(--n-surface);
+}
+.stepper li.current .num {
+  background: var(--n-print);
+  border-color: var(--n-print);
+  color: #ffffff;
+}
+.onboarding .row.nav {
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.onboarding form.row {
+  display: flex;
+  gap: 8px;
+}
+.onboarding form.row input {
+  flex: 1;
+}
+.settings-window .bubble.preview {
+  margin-top: 12px;
+  max-height: none;
+  padding: 10px 12px;
+  border: 1px solid var(--n-line);
+  border-radius: var(--n-radius);
+  background: var(--n-surface);
+  color: var(--n-print);
+  box-shadow: 0 6px 18px rgb(20 20 19 / 0.08);
+}
+.onboarding .skip {
+  align-self: center;
+  color: var(--n-graphite);
+}
+.onboarding kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--n-line-strong);
+  border-radius: 4px;
+  background: var(--n-surface);
+  font: 500 11px ui-monospace, monospace;
+  color: var(--n-print);
+}
+/* In onboarding the panel's own save row stays in the flow. */
+.onboarding .settings > .row:last-child {
+  position: static;
+  margin: 4px 0 0;
+  padding: 10px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+/* ---------- Usage ---------- */
+.usage .u-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--n-line);
+  border-radius: var(--n-radius);
+  background: var(--n-surface);
+}
+.usage .u-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.usage .u-model {
+  font-weight: 700;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.usage .u-limit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.usage .u-limit-head,
+.usage .u-credits {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.usage .u-num {
+  font-variant-numeric: tabular-nums;
+  color: var(--n-silver);
+}
+.usage .u-num b {
+  color: var(--n-print);
+}
+.usage .u-credits {
+  padding-top: 8px;
+  border-top: 1px solid var(--n-line);
+}
+.usage .u-sub {
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: var(--n-silver);
+  font-size: 12px;
+}
+.usage .u-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.usage .u-table th {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--n-line-strong);
+  color: var(--n-graphite);
+  font-weight: 600;
+  text-align: left;
+}
+.usage .u-table td {
+  padding: 6px;
+  border-bottom: 1px solid var(--n-line);
+}
+.usage .u-table .r {
+  text-align: right;
+}
+.usage .u-table .u-m {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Skills ---------- */
+.skills .skill-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--n-line);
+  border-radius: var(--n-radius);
+  background: var(--n-surface);
+}
+.skills .skill-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--n-line);
+}
+.skills .skill-list li:last-child {
+  border-bottom: none;
+}
+.skills .skill-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.skills .skill-name {
+  font-weight: 600;
+}
+.skills .skill-sample {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: var(--n-side);
+  color: var(--n-silver);
+  font: 12px/1.5 ui-monospace, monospace;
+  white-space: pre-wrap;
+  -webkit-user-select: text;
+  user-select: text;
+}

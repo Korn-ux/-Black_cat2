@@ -1,0 +1,65 @@
+/* Settings → ຂ່າວ (same tokens as settings.css). */
+.news .feed-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--n-line);
+  border-radius: var(--n-radius);
+  background: var(--n-surface);
+}
+.news .feed-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--n-line);
+}
+.news .feed-list li:last-child {
+  border-bottom: none;
+}
+.news .feed-list .check {
+  flex: 1;
+  min-width: 0;
+}
+.news .feed-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.news .feed-name {
+  font-weight: 600;
+}
+.news .feed-url {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+/* As specific as settings.css's "select { width: 100% }", which otherwise
+   stretched the topic picker over the feed name. */
+.settings-window .news .feed-list select {
+  width: auto;
+  flex: none;
+}
+.news .feed-list .text-btn {
+  flex: none;
+}
+.settings-window .news .feed-add input {
+  min-width: 0;
+}
+/* Two lines: name + link, then topic + buttons (one line cut the name's
+   placeholder off at the 480 px content width). */
+.news .feed-add {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  grid-template-areas:
+    "name url url url"
+    "topic . test add";
+  gap: 6px;
+  align-items: center;
+}
+.news .feed-add .fa-name { grid-area: name; }
+.news .feed-add .fa-url { grid-area: url; }
+.news .feed-add .fa-topic { grid-area: topic; }
+.news .feed-add .fa-test { grid-area: test; }
+.news .feed-add .fa-add { grid-area: add; }

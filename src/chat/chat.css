@@ -1,0 +1,567 @@
+/* Chat with Black Cat: modern, crisp light mode matching the settings window.
+   Bubble above her, input row below it. (Allow/Deny card: tools/approval.css) */
+.chat {
+  --c-bg: #ffffff;
+  --c-surface: #f6f6f3;
+  --c-raise: #ecece7;
+  --c-line: #e2e1da;
+  --c-line-strong: #c8c6bc;
+  --c-text: #141413;
+  --c-silver: #4f4e49;
+  --c-graphite: #727069;
+  font-family: "Noto Sans Lao", "Leelawadee UI", "Phetsarath OT", system-ui, sans-serif;
+}
+
+/* The window grows with the chat open; the chat takes the room above her
+   and the bubble grows with the reply, scrolling only past that. */
+.chat {
+  width: 360px;
+  max-width: calc(100% - 16px);
+  min-height: 0;
+  flex: 0 1 auto;
+  /* Room above her head for the thought bubble (cues.css .think, top: -30px). */
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: chat-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Her speech bubble, with a small tail pointing down at her. */
+.bubble {
+  position: relative;
+  min-height: 0;
+  flex: 0 1 auto;
+  overflow-y: auto;
+  padding: 12px 14px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgb(20 20 19 / 0.12), 0 2px 6px rgb(20 20 19 / 0.06);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  -webkit-user-select: text;
+  user-select: text;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line-strong) transparent;
+}
+.bubble::selection,
+.bubble *::selection {
+  background: var(--c-text);
+  color: var(--c-bg);
+}
+.bubble.listening {
+  border-color: var(--c-text);
+}
+
+/* Input box: the text gets the full width and grows with what is typed
+   (up to ~8 lines, then scrolls); the buttons sit on a row under it. */
+.chat-row {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgb(20 20 19 / 0.1), 0 2px 6px rgb(20 20 19 / 0.05);
+}
+.chat-row:focus-within {
+  border-color: var(--c-line-strong);
+}
+.chat-row textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  field-sizing: content;
+  min-height: 34px;
+  max-height: 172px;
+  padding: 7px 8px;
+  border: none;
+  background: transparent;
+  color: var(--c-text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  resize: none;
+  overflow-y: auto;
+  outline: none;
+  caret-color: var(--c-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chat-row textarea::placeholder {
+  color: var(--c-graphite);
+}
+.chat-row textarea:disabled {
+  opacity: 0.6;
+}
+.chat-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.chat-tools-gap {
+  flex: 1;
+}
+.chat-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--c-silver);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.chat-btn.watching {
+  color: #15803d;
+  background: rgb(22 163 74 / 0.12);
+}
+.watch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 6px rgb(22 163 74 / 0.45);
+  flex: none;
+}
+.chat-btn:hover:not(:disabled) {
+  background: var(--c-raise);
+  color: var(--c-text);
+}
+.chat-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.chat-btn.on {
+  background: var(--c-text);
+  color: var(--c-bg);
+}
+/* A toggle that is on (the panes button): quieter than the mic's white. */
+.chat-btn.pinned {
+  background: var(--c-raise);
+  color: var(--c-text);
+  box-shadow: inset 0 0 0 1px var(--c-line-strong);
+}
+/* Stop, while she answers: outlined so it reads apart from send. */
+.chat-btn.stop {
+  color: var(--c-text);
+  box-shadow: inset 0 0 0 1px var(--c-line-strong);
+}
+.chat-btn.stop:hover {
+  background: var(--c-text);
+  color: var(--c-bg);
+}
+/* Send: a white disc once there's something to send. */
+.chat-btn.send.ready {
+  background: var(--c-text);
+  color: var(--c-bg);
+}
+.chat-btn:focus-visible,
+.approval button:focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: 2px;
+}
+
+/* Step marks (the reply bubble's steps, chat/log.css). */
+.step-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.step-mark.spin {
+  border: 1.5px solid var(--c-line-strong);
+  border-top-color: var(--c-text);
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  animation: step-spin 0.8s linear infinite;
+}
+@keyframes step-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat {
+    animation: none;
+  }
+  .step-mark.spin {
+    animation: none;
+  }
+}
+
+/* Pictures waiting to be sent */
+.chat-pics {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 6px;
+}
+.chat-pics li {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+.chat-pics img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.chat-pics button {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 50%;
+  background: var(--c-bg);
+  color: var(--c-text);
+  cursor: pointer;
+}
+
+/* Documents waiting to be sent: a chip per file (type, name, remove). */
+.chat-docs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chat-docs li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 4px 0 4px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: var(--c-text);
+  font-size: 12px;
+}
+.chat-doc-badge {
+  flex: none;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--c-raise);
+  color: var(--c-silver);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.chat-doc-badge.folder {
+  display: inline-grid;
+  place-items: center;
+  padding: 3px 4px;
+  color: var(--c-accent, #15803d);
+}
+.chat-doc-name {
+  min-width: 0;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-docs button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--c-silver);
+  cursor: pointer;
+}
+.chat-docs button:hover {
+  background: var(--c-raise);
+  color: var(--c-text);
+}
+
+/* Videos waiting to be sent: thumbnail, name, duration/frame count, remove. */
+.chat-videos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chat-videos li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 4px 6px 4px 4px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: var(--c-text);
+  font-size: 12px;
+}
+.chat-video-thumb {
+  flex: none;
+  width: 44px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid var(--c-line-strong);
+}
+.chat-video-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.chat-video-name {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-video-sub {
+  font-size: 10px;
+  color: var(--c-silver);
+}
+.chat-videos button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--c-silver);
+  cursor: pointer;
+}
+.chat-videos button:hover {
+  background: var(--c-raise);
+  color: var(--c-text);
+}
+
+/* "Replying to: …" above the input box, while a reply is being written. */
+.chat-replying {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 10px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: 8px;
+  color: var(--c-silver);
+  font-size: 12px;
+}
+.chat-replying-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-replying-text span {
+  color: var(--c-text);
+}
+.chat-replying button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--c-silver);
+  cursor: pointer;
+}
+.chat-replying button:hover {
+  background: var(--c-raise);
+  color: var(--c-text);
+}
+
+/* The question line of the bubble (log.css .reply-q): text, then "↩ ຕອບກັບ". */
+.reply-q-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reply-q-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--c-line);
+  border-radius: 6px;
+  background: none;
+  color: var(--c-silver);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.reply-q-btn:hover {
+  border-color: var(--c-line-strong);
+  color: var(--c-text);
+}
+/* Sent messages menu: what a message replied to, and its ↩ / ✎ buttons. */
+.sent-quote {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--c-graphite);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sent-acts {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+}
+.reply-q-btn:focus-visible,
+.chat-replying button:focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: 1px;
+}
+
+/* Files dragged over the chat: say where to let go. */
+.chat.dropping .chat-row {
+  border-color: var(--c-text);
+  border-style: dashed;
+}
+.chat-drop {
+  padding: 10px 12px;
+  border: 1px dashed var(--c-line-strong);
+  border-radius: 12px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Mode switch: green dot = Normal (budget), red dot = High (costs more). */
+.chat-btn.mode-btn {
+  width: auto;
+  min-width: 30px;
+  gap: 5px;
+  padding: 0 7px;
+  grid-auto-flow: column;
+}
+.mode-cost {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-silver);
+}
+/* Her offer to switch, under the bubble. */
+.mode-suggest {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 8px;
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.mode-suggest:hover {
+  background: var(--c-raise);
+}
+.mode-suggest:focus-visible,
+.chat-btn.mode-btn:focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: 2px;
+}
+/* "Past this month's limit — use High mode anyway?", above the chat row. */
+.chat-row {
+  position: relative;
+}
+.over-budget {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 10px;
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 10px 26px rgb(20 20 19 / 0.14), 0 2px 6px rgb(20 20 19 / 0.06);
+}
+.over-budget.inline {
+  position: static;
+}
+.over-budget .row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.over-budget button {
+  padding: 4px 12px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 7px;
+  background: none;
+  color: var(--c-text);
+  font: inherit;
+  cursor: pointer;
+}
+.over-budget button:first-child {
+  background: var(--c-text);
+  color: var(--c-bg);
+  border-color: var(--c-text);
+}
+.over-budget button:focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: 2px;
+}
+
+/* While she thinks: quieter text, so the reply stands out when it comes. */
+.bubble.thinking {
+  color: var(--c-silver);
+}

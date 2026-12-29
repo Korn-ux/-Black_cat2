@@ -1,0 +1,66 @@
+{
+  "_comment": "Voice models downloaded on first use (never bundled in the installer). Each archive is checked against sha256 before it is unpacked. sha256/size come from the GitHub release asset digests of k2-fsa/sherpa-onnx.",
+  "models": [
+    {
+      "id": "omnilingual-300m",
+      "kind": "asr",
+      "engine": "omnilingual_ctc",
+      "label": "Omnilingual ASR 300M (1600 ພາສາ ລວມທັງລາວ)",
+      "langs": [
+        "*"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-int8-2026-02-05.tar.bz2",
+      "sha256": "951b32409aade32bd525310bb39e9666773ba3fc611a39e817f620936d76c631",
+      "size": 292313120,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "kitten-en",
+      "kind": "tts",
+      "engine": "kitten",
+      "label": "Kitten nano (English, ໄວ)",
+      "langs": [
+        "en"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kitten-nano-en-v0_8-fp32.tar.bz2",
+      "sha256": "16092117bfe591ddcd58d078e1454603b8e1caea46f85653b2c2efae76bd883e",
+      "size": 63815222,
+      "license": "Apache-2.0",
+      "extras": [
+        {
+          "name": "lexicon-us-en.txt",
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-en-us.txt",
+          "sha256": "8b67ae549a465eee78f92ecb74644ad90c3c58ce65f19c68baf85878a10ef73a",
+          "size": 6305773
+        }
+      ]
+    },
+    {
+      "id": "kokoro-en",
+      "kind": "tts",
+      "engine": "kokoro",
+      "label": "Kokoro (English, 中文 — ສຽງດີກວ່າ ແຕ່ຊ້າໃນ CPU ເກົ່າ)",
+      "langs": [
+        "en",
+        "zh"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2",
+      "sha256": "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653",
+      "size": 132353410,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "silero-vad",
+      "kind": "vad",
+      "engine": "silero",
+      "label": "Silero VAD (ຈັບຕອນເລີ່ມ/ຈົບເວົ້າ ສຳລັບໂໝດໂທ)",
+      "langs": [
+        "*"
+      ],
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+      "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+      "size": 643854,
+      "license": "MIT"
+    }
+  ]
+}

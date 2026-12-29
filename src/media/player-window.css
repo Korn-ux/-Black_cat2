@@ -1,0 +1,22 @@
+/* The player window: transparent, the card inset so its glow shows. */
+html.player-window,
+html.player-window body,
+html.player-window #root {
+  background: transparent;
+  overflow: hidden;
+}
+.player-stage {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 10px; /* = CARD_INSET in player.ts */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.player-stage .now-playing {
+  margin: 0;
+  cursor: grab;
+}
+.player-stage .now-playing:active {
+  cursor: grabbing;
+}

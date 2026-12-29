@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "doc",
+  "description": "Document window: events, and web links opened in the browser. Files go through the doc_* commands, which only read what Black Cat wrote.",
+  "windows": ["doc"],
+  "permissions": ["core:default", "opener:default"]
+}

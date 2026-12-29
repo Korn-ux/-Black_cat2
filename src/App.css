@@ -1,0 +1,353 @@
+:root {
+  font-family: "Noto Sans Lao", "Phetsarath OT", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  --ink: #1d1b22;
+  --paper: #fffdf8;
+  --accent: #6c5ce7;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* While her window resizes (grow.ts resizeHidden): an empty frame, not a jump. */
+.regrowing .stage {
+  visibility: hidden;
+}
+
+.stage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+/* Only the chat gives up room (its bubble scrolls); everything else keeps its size. */
+.stage > :not(.chat) {
+  flex-shrink: 0;
+}
+
+/* ---------- Character ---------- */
+.char {
+  position: relative;
+  width: 140px;
+  height: 200px;
+  /* Hand cursors (public/cursors): open hand over her, fist while dragging.
+     The 2x files keep them sharp on scaled (125–200%) screens. */
+  cursor: url(/cursors/open.png) 18 18, grab;
+  cursor: image-set(url(/cursors/open.png) 1x, url(/cursors/open@2x.png) 2x) 18 18, grab;
+  touch-action: none;
+}
+.char.state-grabbed {
+  cursor: url(/cursors/grab.png) 15 15, grabbing;
+  cursor: image-set(url(/cursors/grab.png) 1x, url(/cursors/grab@2x.png) 2x) 15 15, grabbing;
+}
+.flip {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+/* Artwork: drawn at its own size on the box's bottom-center (may overflow
+   the box: lying poses are wider, the door taller). */
+.pose {
+  position: relative;
+  flex: none;
+  transform-origin: 50% 100%;
+}
+.sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.shades {
+  position: absolute;
+  pointer-events: none;
+}
+/* Push-to-talk is held */
+
+/* Motion for the artwork, per state. */
+.state-idle .pose { animation: s-breathe 3.2s ease-in-out infinite; }
+.state-talk .pose { animation: s-talk 0.32s ease-in-out infinite; }
+.state-walk .pose { animation: s-walk 0.55s ease-in-out infinite; }
+.state-dance .pose { animation: s-dance 0.9s ease-in-out infinite; }
+.state-music .pose { animation: s-nod 1.2s ease-in-out infinite; }
+.state-sit .pose,
+.state-laydown .pose { animation: s-breathe 4s ease-in-out infinite; }
+.state-sleep .pose { animation: s-sleep 4.5s ease-in-out infinite; }
+.state-perch .pose { transform-origin: 25% 60%; animation: s-swing 2.6s ease-in-out infinite; }
+/* Held by the scruff of her jacket (upper right of the floating pose). */
+.state-grabbed .pose { transform-origin: 72% 12%; animation: dangle 1.4s ease-in-out infinite; }
+.state-fall .pose,
+.state-jump .pose { transform-origin: 50% 50%; animation: s-flail 0.35s ease-in-out infinite; }
+/* Door scenes, from the drawn art (timings = ENTER_MS / EXIT_MS in states.ts).
+   Enter: the doorway with her in it (enter.png) fades in, then she steps down
+   out of it into her normal pose. Exit: her back (exit.png) goes up into the
+   doorway and fades into its dark. */
+.door-art {
+  position: absolute;
+  bottom: 0;
+  max-width: none;
+  pointer-events: none;
+  animation: art-enter 2.6s ease-in-out both;
+}
+.state-enter .sprite,
+.state-enter .shades { animation: her-enter 2.6s ease-in-out both; }
+.state-exit .pose { animation: s-exit 2.2s ease-in-out both; }
+/* No z-index here: a raised .flip covered the side buttons (it is 140 px
+   wide). */
+.char .flip { position: relative; }
+
+@keyframes s-breathe { 50% { transform: scaleY(1.012); } }
+@keyframes s-talk { 50% { transform: translateY(-2px) scaleY(1.01); } }
+@keyframes s-walk {
+  0%, 50%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-3px) rotate(-1.5deg); }
+  75% { transform: translateY(-3px) rotate(1.5deg); }
+}
+@keyframes s-dance {
+  0%, 100% { transform: rotate(-5deg); }
+  25%, 75% { transform: translateY(-8px) rotate(0); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes s-nod { 50% { transform: rotate(2deg) translateY(1px); } }
+@keyframes s-sleep { 50% { transform: scaleY(1.04); } }
+@keyframes s-swing { 50% { transform: rotate(-2.5deg); } }
+@keyframes s-flail { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes art-enter {
+  0% { opacity: 0; }
+  12%, 52% { opacity: 1; }
+  72%, 100% { opacity: 0; }
+}
+@keyframes her-enter {
+  0%, 50% { opacity: 0; transform: translateY(-20px); }
+  72%, 100% { opacity: 1; transform: none; }
+}
+@keyframes s-exit {
+  0% { opacity: 0; transform: none; filter: none; }
+  14%, 48% { opacity: 1; transform: none; filter: none; }
+  92%, 100% { opacity: 0; transform: translateY(-14px) scale(0.94); filter: brightness(0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pose,
+  .state-enter .sprite,
+  .state-enter .shades { animation: none !important; }
+  .door-art { display: none; }
+}
+
+@keyframes dangle { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+
+/* ---------- AI settings ---------- */
+.settings {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  box-sizing: border-box;
+  width: 280px;
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  font-size: 13px;
+}
+.settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.settings .row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.settings .row > input {
+  flex: 1;
+  min-width: 0;
+}
+.settings input:not([type="checkbox"]),
+.settings select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.settings input:focus,
+.settings select:focus {
+  border-color: var(--accent);
+}
+.settings .check {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+.settings .muted {
+  opacity: 0.6;
+}
+.settings .status {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  -webkit-user-select: text;
+  user-select: text;
+}
+.settings .row:last-child {
+  justify-content: space-between;
+  margin-top: 2px;
+}
+.text-btn {
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+.primary {
+  padding: 7px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Model download */
+.progress {
+  position: relative;
+  height: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.progress > div {
+  height: 100%;
+  background: color-mix(in srgb, var(--accent) 35%, var(--paper));
+  transition: width 0.2s linear;
+}
+.progress > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+}
+
+/* ---------- Tools ---------- */
+:root {
+  --danger: #c0392b;
+}
+.eye-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+}
+.tabs button {
+  flex: 1;
+  padding: 4px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.tabs button[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--paper);
+}
+.tool-group {
+  margin: 0;
+  padding: 4px 8px 6px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tool-group.danger {
+  border-color: var(--danger);
+}
+.tool-group legend {
+  padding: 0 4px;
+  font-weight: 700;
+}
+.settings .tool-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.settings .tool-row select {
+  width: 96px;
+  padding: 3px 4px;
+}
+.tool-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.tool-log li {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+}
+.tool-log li.bad {
+  color: var(--danger);
+}
+.tool-log .when {
+  opacity: 0.6;
+  white-space: nowrap;
+}
+@keyframes pulse { 50% { transform: scale(1.18); opacity: 0.7; } }

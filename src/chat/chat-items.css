@@ -1,0 +1,148 @@
+/* Rows of the side menus: a saved chat (open, rename, delete) and the
+   "delete?" question both menus ask before anything is deleted. */
+
+.chat-item {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 8px;
+}
+.chat-item.current {
+  background: var(--c-raise);
+}
+.chat-item-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  padding: 6px 4px 6px 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--c-text);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+.chat-item.current .chat-item-open {
+  cursor: default;
+}
+.chat-item:not(.current) .chat-item-open:hover:not(:disabled) {
+  background: var(--c-surface);
+}
+.chat-item-open:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.chat-item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-item-when {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-graphite);
+}
+.chat-item-del {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--c-graphite);
+  cursor: pointer;
+}
+/* Rename and delete show on the row under the pointer (or with keyboard
+   focus inside it); otherwise the title gets the menu's whole width. */
+.chat-item:not(:hover):not(:focus-within) .chat-item-del {
+  display: none;
+}
+.chat-item-del:hover:not(:disabled) {
+  background: var(--c-surface);
+  color: var(--c-text);
+}
+.chat-item-del:disabled {
+  visibility: hidden;
+}
+.chat-item.confirm {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px;
+  background: var(--c-surface);
+  box-shadow: inset 0 0 0 1px var(--c-line-strong);
+}
+.chat-item-ask {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.chat-item-btns {
+  display: flex;
+  gap: 6px;
+}
+.chat-item-no,
+.chat-item-yes {
+  flex: 1;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.chat-item-no {
+  border: 1px solid var(--c-line-strong);
+  background: none;
+  color: var(--c-text);
+}
+.chat-item-yes {
+  border: 1px solid var(--c-text);
+  background: var(--c-text);
+  color: var(--c-bg);
+}
+
+/* Renaming: the title becomes a text box, ✓ saves. */
+.chat-item.editing {
+  padding: 3px 0 3px 4px;
+}
+.chat-item-name {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 6px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font: inherit;
+  font-size: 12px;
+}
+.chat-item-name:focus {
+  outline: none;
+  border-color: var(--c-text);
+}
+
+.chat-item-open:focus-visible,
+.chat-item-del:focus-visible,
+.chat-item-no:focus-visible,
+.chat-item-yes:focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: 1px;
+}
+
+/* "Delete" on the chat she is answering in waits until she is done. */
+.chat-item-yes:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

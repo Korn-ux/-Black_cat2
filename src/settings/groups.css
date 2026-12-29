@@ -1,0 +1,226 @@
+/* Settings groups: a small heading, then a framed panel of rows split by
+   hairlines. Label + hint on the left, the control on the right; wide
+   controls stack under their label. Same black-and-white tokens as
+   settings.css (DESIGN.md). */
+
+.settings-window .settings .n-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+.settings-window .settings .n-group > h3 {
+  margin: 0;
+  padding: 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--n-silver);
+}
+.settings-window .settings .n-note {
+  margin: -2px 0 2px;
+  padding: 0 2px;
+  font-size: 12px;
+  color: var(--n-graphite);
+}
+.settings-window .settings .n-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px;
+  border: 1px solid var(--n-line);
+  border-radius: var(--n-radius);
+  background: var(--n-surface);
+  box-shadow: 0 1px 3px rgb(20 20 19 / 0.04);
+}
+.settings-window .settings .n-group.danger .n-panel {
+  border-style: dashed;
+  border-color: var(--n-graphite);
+}
+
+/* A row */
+.settings-window .settings .n-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--n-line);
+  color: var(--n-print);
+  font-size: 13px;
+  font-weight: 400;
+}
+.settings-window .settings .n-panel > .n-row:last-child,
+.settings-window .settings .n-panel > :last-child > .n-row:last-child {
+  border-bottom: none;
+}
+.settings-window .settings .n-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+.settings-window .settings .n-label {
+  color: var(--n-print);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.settings-window .settings .n-hint {
+  color: var(--n-graphite);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.settings-window .settings .n-ctl {
+  flex: 0 0 176px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+}
+.settings-window .settings .n-row.wide .n-ctl {
+  flex-basis: 210px;
+}
+/* A switch needs no column. */
+.settings-window .settings .n-ctl:has(> input[type="checkbox"]:only-child) {
+  flex-basis: auto;
+}
+.settings-window .settings .n-row.stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.settings-window .settings .n-row.stack .n-ctl {
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: stretch;
+}
+.settings-window .settings .n-row.stack .n-ctl > input,
+.settings-window .settings .n-row.stack .n-ctl > select {
+  flex: 1 1 160px;
+}
+
+/* Fields inside a panel sit a shade darker than it, so they read as wells. */
+.settings-window .settings .n-panel input:not([type="checkbox"]):not([type="range"]),
+.settings-window .settings .n-panel select {
+  background-color: var(--n-ground);
+}
+.settings-window .settings .n-panel input[type="range"] {
+  width: 100%;
+}
+
+/* Text that belongs to a row but is not a setting: status, a problem, a step. */
+.settings-window .settings .n-sub {
+  padding: 0 0 10px;
+  margin-top: -2px;
+  font-size: 12px;
+  color: var(--n-silver);
+}
+.settings-window .settings .n-sub.warn {
+  color: var(--n-print);
+}
+.settings-window .settings .n-sub .n-icon {
+  vertical-align: -3px;
+  margin-right: 4px;
+}
+
+/* Folded "advanced" settings */
+.settings-window .settings .n-more {
+  border-top: 1px solid var(--n-line);
+}
+.settings-window .settings .n-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  color: var(--n-silver);
+  font-size: 12px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.settings-window .settings .n-more > summary::-webkit-details-marker {
+  display: none;
+}
+.settings-window .settings .n-more > summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 3px 0 1px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 160ms var(--n-ease);
+}
+.settings-window .settings .n-more[open] > summary::before {
+  transform: rotate(45deg);
+}
+.settings-window .settings .n-more > summary:hover {
+  color: var(--n-print);
+}
+.settings-window .settings .n-more > .n-row:first-of-type {
+  border-top: 1px solid var(--n-line);
+}
+
+/* Page intro under the title */
+.settings-window .settings .n-intro {
+  margin: -4px 0 0;
+  font-size: 12px;
+  color: var(--n-graphite);
+}
+
+/* Small inline icon in buttons */
+.settings-window .secondary .n-icon,
+.settings-window .text-btn .n-icon {
+  vertical-align: -3px;
+  margin-right: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-window .settings .n-more > summary::before {
+    transition: none;
+  }
+}
+
+/* Brain: which mode's brain the page edits */
+.settings-window .settings .tier-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* A note under a row belongs to it: no hairline between them. */
+.settings-window .settings .n-row:has(+ .n-sub) {
+  border-bottom: none;
+}
+
+/* The plan account block is one more row of the panel, not a box in a box. */
+.settings-window .settings .n-panel .plan-account {
+  margin: 0;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 1px solid var(--n-line);
+  border-radius: 0;
+  background: none;
+}
+.settings-window .settings .n-panel > .n-sub:not(:last-child) {
+  border-bottom: 1px solid var(--n-line);
+}
+
+/* Suggested apps: a wrapping line of text buttons */
+.settings-window .settings .n-hint.suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.settings-window .settings .n-panel .chips {
+  margin: 0;
+}
+
+.settings-window .settings :is(.n-hint, .n-note, .n-sub, .n-intro) {
+  text-wrap: pretty;
+}

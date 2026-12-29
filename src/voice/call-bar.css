@@ -1,0 +1,70 @@
+/* Call status pill, same black-and-white look as the chat. */
+.call-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 276px;
+  box-sizing: border-box;
+  margin-bottom: 6px;
+  padding: 6px 6px 6px 12px;
+  background: #0e0e0d;
+  color: #f2efe6;
+  border: 1px solid #4d4b46;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+  font-family: "Noto Sans Lao", "Leelawadee UI", system-ui, sans-serif;
+  font-size: 13px;
+}
+.call-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #8c8a84;
+}
+.call-bar.listening .call-dot {
+  background: #f2efe6;
+  animation: call-pulse 1.6s ease-in-out infinite;
+}
+.call-bar.hearing .call-dot {
+  background: #f2efe6;
+  box-shadow: 0 0 0 4px rgb(242 239 230 / 0.25);
+}
+@keyframes call-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.call-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.call-hang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 999px;
+  background: #f2efe6;
+  color: #0e0e0d;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.call-hang:hover {
+  background: #fff;
+}
+.call-hang:focus-visible {
+  outline: 2px solid #f2efe6;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .call-bar.listening .call-dot {
+    animation: none;
+  }
+}

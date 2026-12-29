@@ -1,0 +1,237 @@
+/* Dark neon player card at the bottom of her window; she sits on its top edge. */
+.now-playing {
+  --np-cyan: #35e0e8;
+  --np-bg: #121318;
+  --np-text: #f1f1f4;
+  --np-dim: #8b8c97;
+  /* LED rim: neon green into her jacket's green (sampled from idle.png). */
+  --np-green: #5cff6e;
+  --np-jacket: #408020;
+
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 280px;
+  margin-bottom: 4px;
+  padding: 12px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--np-bg);
+  color: var(--np-text);
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  /* Green LED rim, drawn as a border-box gradient behind the dark fill. */
+  background:
+    linear-gradient(var(--np-bg), var(--np-bg)) padding-box,
+    linear-gradient(120deg, var(--np-green), var(--np-jacket) 50%, var(--np-green)) border-box;
+  box-shadow:
+    -2px 2px 14px rgb(92 255 110 / 0.3),
+    2px -2px 14px rgb(64 128 32 / 0.35),
+    0 10px 24px rgb(0 0 0 / 0.45);
+  font-family: "IBM Plex Sans Condensed", "Noto Sans Lao", system-ui, sans-serif;
+  animation: np-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes np-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+.np-head {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+/* Room for her dangling legs on the left (see .char-wrap.on-card). */
+.now-playing.seated .np-head {
+  padding-left: 100px;
+}
+.np-text {
+  flex: 1;
+  min-width: 0;
+}
+.np-title {
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np-artist {
+  margin-top: 1px;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--np-cyan);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np-line {
+  margin-top: 1px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.np-line .np-artist {
+  flex: 1;
+  min-width: 0;
+  margin-top: 0;
+}
+.np-controls .np-time {
+  position: absolute;
+  left: 0;
+  font-size: 10px;
+}
+.np-time {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--np-dim);
+  white-space: nowrap;
+}
+.np-close {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: -4px -6px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--np-dim);
+  cursor: pointer;
+}
+.np-close:hover {
+  color: var(--np-text);
+  background: rgb(255 255 255 / 0.08);
+}
+
+/* Seek bar: green fill up to the white thumb. */
+.np-seek {
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.np-seek:disabled {
+  cursor: default;
+}
+.np-seek::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--np-jacket), var(--np-green)) 0 / var(--pct, 0%) 100% no-repeat, #3a3b45;
+}
+.np-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px rgb(92 255 110 / 0.45),
+    0 0 10px rgb(92 255 110 / 0.6);
+  transition: transform 120ms ease;
+}
+.np-seek:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+.np-seek:disabled::-webkit-slider-thumb {
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.np-controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.np-controls button {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--np-text);
+  cursor: pointer;
+  transition: transform 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+.np-controls button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.08);
+}
+.np-controls button:active:not(:disabled) {
+  transform: scale(0.9);
+}
+.np-controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+/* Play/pause: white disc with a green split edge (neon / jacket). */
+.np-controls .np-play {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  color: #121318;
+  box-shadow:
+    -2px 0 0 var(--np-green),
+    2px 0 0 var(--np-jacket),
+    0 0 14px rgb(92 255 110 / 0.35);
+}
+.np-controls .np-play:hover:not(:disabled) {
+  background: #fff;
+  box-shadow:
+    -3px 0 0 var(--np-green),
+    3px 0 0 var(--np-jacket),
+    0 0 18px rgb(92 255 110 / 0.5);
+}
+.now-playing button:focus-visible,
+.np-seek:focus-visible {
+  outline: 2px solid var(--np-green);
+  outline-offset: 2px;
+}
+
+/* Music notes floating around her while she listens on the card or dances.
+   Green like the card's LED (this is her window, so no --np-* here). */
+.music-notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.music-notes svg {
+  position: absolute;
+  color: #5cff6e;
+  filter: drop-shadow(1px 0 0 #408020) drop-shadow(0 0 4px rgb(92 255 110 / 0.55));
+  opacity: 0;
+  animation: note-float 2.8s ease-out infinite;
+}
+.music-notes svg:nth-child(1) { left: 12%; top: 18%; }
+.music-notes svg:nth-child(2) { left: 72%; top: 6%; animation-delay: 0.9s; }
+.music-notes svg:nth-child(3) { left: 30%; top: 2%; animation-delay: 1.8s; }
+@keyframes note-float {
+  0% { opacity: 0; transform: translateY(10px) rotate(-8deg); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-22px) rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now-playing,
+  .music-notes svg {
+    animation: none;
+  }
+  .music-notes svg {
+    opacity: 1;
+  }
+}
