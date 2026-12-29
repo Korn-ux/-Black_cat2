@@ -2,7 +2,7 @@
 
 Free code signing provided by SignPath.io, certificate by SignPath Foundation.
 
-This policy covers the official Windows installers built and published for **Black Cat** (`Korn-ux/-Black_cat`).
+This policy covers the official Windows installers built and published for **Black Cat** (`Korn-ux/-Black_cat2`).
 
 ## What is signed
 

@@ -8,7 +8,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync } from
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-const RELEASES_REPO = "Korn-ux/-Black_cat";
+const RELEASES_REPO = "Korn-ux/-Black_cat2";
 const KEY = join(homedir(), ".tauri", "black-cat.key");
 const [version, notes = ""] = process.argv.slice(2);
 

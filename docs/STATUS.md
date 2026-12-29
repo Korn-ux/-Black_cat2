@@ -7,9 +7,9 @@ Test: Rust 108 ຜ່ານ, Vitest 27 ຜ່ານ, smoke test 9/9, CI ຂຽ�
 
 | ສິ່ງ | ບ່ອນ |
 |---|---|
-| Code (public) | https://github.com/Korn-ux/-Black_cat (branch `main`) |
-| Installer + ອັບເດດ (public) | https://github.com/Korn-ux/-Black_cat/releases |
-| CI | https://github.com/Korn-ux/-Black_cat/actions |
+| Code (public) | https://github.com/Korn-ux/-Black_cat2 (branch `main`) |
+| Installer + ອັບເດດ (public) | https://github.com/Korn-ux/-Black_cat2/releases |
+| CI | https://github.com/Korn-ux/-Black_cat2/actions |
 | Project ໃນເຄື່ອງ | `C:\Users\ASUS\Documents\Web_App\Black Cat` |
 | Signing key (ຕ້ອງ backup, ຫ້າມ commit) | `C:\Users\ASUS\.tauri\black-cat.key` |
 | ຂໍ້ມູນແອັບ (ຄວາມຈຳ, ບຸກຄະລິກ, ຕັ້ງຄ່າ) | `%APPDATA%\com.blackcat.app\` |
